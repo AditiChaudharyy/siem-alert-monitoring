@@ -1,0 +1,13 @@
+=== SPL DETECTION QUERIES - SOC Security Monitor ===
+
+Query 1: Brute Force Detection
+source="auth.log" "Failed password" | stats count by host | where count > 5
+
+Query 2: Successful Login After Brute Force
+source="auth.log" "Accepted password" | table _time, host
+
+Query 3: New User Created
+source="auth.log" "new user" | table _time, host
+
+Query 4: Root Access Attempt
+source="auth.log" "COMMAND=/bin/bash" | table _time, host

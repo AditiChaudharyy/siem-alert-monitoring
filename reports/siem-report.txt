@@ -1,0 +1,26 @@
+=== SIEM ALERT MONITORING REPORT ===
+Analyst: Aditi Chaudhary
+Date: 2026-05-25
+
+--- FINDINGS ---
+1. Brute Force: 41 failed logins from host kali
+2. Successful Login: 3 events after brute force
+3. New User Created: hacker account UID=0 at 01:10
+4. Root Shell: COMMAND=/bin/bash at 01:05
+
+--- ATTACK TIMELINE ---
+00:01-00:20  41x Failed password    = Brute force
+00:25        Accepted password      = Login successful
+01:05        COMMAND=/bin/bash      = Root shell obtained
+01:10        new user: hacker UID=0 = Backdoor created
+
+--- MITRE ATT&CK ---
+T1110 - Brute Force
+T1136 - Create Account
+T1548 - Abuse Elevation Control
+
+--- RECOMMENDATIONS ---
+1. Block IP 45.33.32.156 at firewall
+2. Alert on >5 failed logins
+3. Monitor new user creation
+4. Alert on bash spawned via sudo
